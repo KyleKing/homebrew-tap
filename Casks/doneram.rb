@@ -35,10 +35,8 @@ cask "doneram" do
     skip "Auto-generated on release."
   end
 
-  postflight do
-    Dir.glob(File.join(staged_path, "doneram*")).each do |f|
-      system_command "/usr/bin/xattr", args: ["-c", f], must_succeed: false
-    end
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{staged_path}}"], must_succeed: false
   end
 
   zap :not_required

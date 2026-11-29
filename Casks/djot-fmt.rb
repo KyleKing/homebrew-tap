@@ -35,10 +35,8 @@ cask "djot-fmt" do
     skip "Auto-generated on release."
   end
 
-  postflight do
-    Dir.glob(File.join(staged_path, "djot-fmt*")).each do |f|
-      system_command "/usr/bin/xattr", args: ["-c", f], must_succeed: false
-    end
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{staged_path}}"], must_succeed: false
   end
 
   # No zap stanza required
