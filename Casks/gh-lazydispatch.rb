@@ -36,7 +36,11 @@ cask "gh-lazydispatch" do
   end
 
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-cr", "{{staged_path}}"], must_succeed: false
+    on_macos do
+      run "/usr/bin/xattr",
+          args:         ["-dr", "com.apple.quarantine", "{{staged_path}}"],
+          must_succeed: false
+    end
   end
 
   zap :not_required
